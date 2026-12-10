@@ -109,7 +109,7 @@
   })});
   var s=[].slice.call(document.querySelectorAll('.slayt')),n=[].slice.call(document.querySelectorAll('.nokta')),g=[].slice.call(document.querySelectorAll('.hg')),i=0,t;
   function git(k){i=(k+s.length)%s.length;s.forEach(function(e,j){e.classList.toggle('aktif',j===i)});n.forEach(function(e,j){e.classList.toggle('aktif',j===i)});g.forEach(function(e,j){e.classList.toggle('aktif',j===i)});if(s[0])s[0].closest('.hero').classList.toggle('s0',i===0)}
-  function kur(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){git(i+1)},6000)}
+  function kur(){}
   document.querySelectorAll('.ok').forEach(function(o){o.addEventListener('click',function(){git(i+ +o.dataset.yon);kur()})});
   n.forEach(function(e,j){e.addEventListener('click',function(){git(j);kur()})});kur();
   var y=document.querySelector('.yukari');
