@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bodrum Hurda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lacivert:#111c2e; --lacivert-2:#17243c; --siyah:#0d0f12;
+  --mavi:#2a56ad; --mavi-koyu:#214790; --vurgu:#5fcbb4; --yesil:#3f8a4e;
+  --zemin:#f8f9fb; --zemin-2:#eef1f6; --cizgi:#d9dee8;
+  --metin:#1b2433; --soluk:#55607a; --beyaz:#fff;
+  --baslik:"Barlow Condensed","Arial Narrow",sans-serif;
+  --govde:"Barlow",system-ui,sans-serif;
+  --kap:1180px; --r:4px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--govde);font-size:18px;line-height:1.75;color:var(--metin);background:var(--zemin)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--baslik);font-weight:700;text-transform:uppercase;line-height:1.08;margin:0;color:var(--lacivert);text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,50px)}
+h3{font-size:24px}
+p{margin:0}
+.kap{width:min(var(--kap),100% - 40px);margin-inline:auto}
+.bolum{padding:88px 0}
+.bolum.gri{background:var(--zemin-2)}
+.bolum.koyu{background:var(--lacivert-2);color:#c9d2e3}
+.bolum.koyu h2,.bolum.koyu h3{color:var(--beyaz)}
+
+/* üst etiket: çizgi + aralıklı yazı */
+.etiket{display:flex;align-items:center;gap:14px;font-family:var(--baslik);font-weight:700;font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--mavi);margin-bottom:14px}
+.etiket::before{content:"";width:36px;height:3px;background:currentColor}
+.koyu .etiket,.hero .etiket{color:var(--vurgu)}
+.bas{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:44px}
+.bas p{color:var(--soluk);max-width:640px}
+.koyu .bas p{color:#c9d2e3}
+
+/* düğmeler */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 28px;border:2px solid transparent;border-radius:var(--r);font-family:var(--baslik);font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-mavi{background:var(--mavi);color:#fff}.btn-mavi:hover{background:var(--mavi-koyu)}
+.btn-koyu{background:var(--lacivert);color:#fff}.btn-koyu:hover{background:#000}
+.btn-yesil{background:var(--yesil);color:#fff}.btn-yesil:hover{background:#347542}
+.btn-beyaz{background:#fff;color:var(--lacivert)}
+.btn-cizgi{border-color:var(--lacivert);color:var(--lacivert);background:transparent}.btn-cizgi:hover{background:var(--lacivert);color:#fff}
+.btn-cizgi-acik{border-color:rgba(255,255,255,.7);color:#fff}.btn-cizgi-acik:hover{background:#fff;color:var(--lacivert)}
+.btn-blok{width:100%}
+:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
+
+/* başlık çubuğu */
+.ust{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--mavi)}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.logo{font-family:var(--baslik);font-weight:700;font-size:24px;letter-spacing:.04em;text-transform:uppercase;color:var(--mavi);display:flex;align-items:center;gap:10px}
+.logo{gap:6px}.logo span{color:#2f8f86}
+.menu{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{font:700 17px/1 var(--baslik);letter-spacing:.08em;text-transform:uppercase;color:var(--lacivert);background:none;border:0;padding:26px 0;cursor:pointer;display:flex;align-items:center;gap:6px}
+.menu>li>a:hover,.menu>li>button:hover,.menu .aktif{color:var(--mavi)}
+.menu button::after{content:"";border:5px solid transparent;border-top-color:currentColor;margin-top:5px}
+.alt{position:absolute;top:100%;left:-18px;min-width:230px;background:#fff;border:1px solid var(--cizgi);border-top:3px solid var(--mavi);list-style:none;margin:0;padding:8px 0;box-shadow:0 14px 30px rgba(17,28,46,.12);display:none}
+.menu li:hover>.alt,.menu li:focus-within>.alt,.menu li.acik>.alt{display:block}
+.alt a{display:block;padding:9px 18px;font-size:16px}.alt a:hover{background:var(--zemin-2);color:var(--mavi)}
+.menu>li>a.btn{min-height:48px;padding:0 22px;font-size:17px;color:#fff;background:var(--mavi)}.menu>li>a.btn:hover{background:var(--mavi-koyu);color:#fff}
+.ac{display:none;width:48px;height:48px;border:2px solid var(--lacivert);border-radius:var(--r);background:none;cursor:pointer;padding:0}
+.ac span,.ac span::before,.ac span::after{content:"";display:block;width:22px;height:2px;background:var(--lacivert);margin:auto;position:relative}
+.ac span::before{position:absolute;top:-7px}.ac span::after{position:absolute;top:7px}
+
+/* hero: koyu ızgaralı panel + eğik kesimli görsel */
+.hero{position:relative;background:var(--lacivert);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.hero-gorsel{position:absolute;top:0;right:0;bottom:0;width:53%;clip-path:polygon(11% 0,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#33466a,#1d2b47)}
+.hero-gorsel img{width:100%;height:100%;object-fit:cover}
+.hero .kap{position:relative;min-height:560px;display:flex;align-items:center;padding-block:72px}
+.hero-ic{max-width:520px}
+.slayt{display:none}.slayt.aktif{display:block;animation:gel .5s ease}
+@keyframes gel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero h1,.hero .h1{font-family:var(--baslik);font-weight:700;text-transform:uppercase;color:#fff;font-size:clamp(44px,6.4vw,76px);line-height:1.02;margin:0}
+.hero p{margin:22px 0 30px;color:#d5dceb;font-size:19px}
+.hero-dug{display:flex;gap:14px;flex-wrap:wrap}
+.hero-nav{display:flex;align-items:center;gap:14px;margin-top:30px}
+.ok{width:44px;height:44px;border:2px solid rgba(255,255,255,.45);border-radius:var(--r);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.ok:hover{border-color:#fff}.ok svg{width:18px;height:18px}
+.nokta{width:34px;height:5px;border:0;padding:0;background:rgba(255,255,255,.28);cursor:pointer}
+.nokta.aktif{background:var(--vurgu)}
+.serit{background:var(--mavi);color:#fff;position:relative}
+.serit ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.serit li{display:flex;align-items:center;gap:12px;padding:16px 0;font:700 18px/1.2 var(--baslik);letter-spacing:.08em;text-transform:uppercase}
+.serit svg{width:24px;height:24px;flex:none}
+
+/* tanıtım */
+.tanitim{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start}
+.tanitim .giris{font-size:20px;color:var(--soluk);margin:22px 0}
+.tanitim .dug{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.kutu-gorsel{aspect-ratio:4/3;border-radius:var(--r);background:linear-gradient(135deg,#cfd6e4,#aeb9cf);overflow:hidden}
+.kutu-gorsel.genis{aspect-ratio:16/9}
+.kutu-gorsel img{width:100%;height:100%;object-fit:cover}
+figure{margin:0}figcaption{font-size:15px;color:var(--soluk);margin-top:8px}
+
+/* görselli kartlar */
+.izgara-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kart{background:#fff;border:1px solid var(--cizgi);border-radius:var(--r);display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.kart:hover{border-color:var(--lacivert);box-shadow:0 18px 34px rgba(17,28,46,.14);transform:translateY(-4px)}
+.kart .kutu-gorsel{aspect-ratio:3/2;border-radius:var(--r) var(--r) 0 0}
+.kart-ic{padding:22px 22px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kart-ic p{color:var(--soluk);font-size:17px}
+.incele{margin-top:auto;padding-top:16px;font:700 17px/1 var(--baslik);letter-spacing:.12em;text-transform:uppercase;color:var(--mavi)}
+.incele::after{content:" →"}
+
+/* küçük kartlar: sol mavi şerit */
+.izgara-4 .kart h3{font-size:21px}
+.izgara-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mini{background:#fff;border:1px solid var(--cizgi);border-left:5px solid var(--mavi);border-radius:var(--r);padding:22px 20px 24px;min-height:128px;transition:box-shadow .2s,transform .2s}
+.mini:hover{box-shadow:0 12px 24px rgba(17,28,46,.1);transform:translateY(-3px)}
+.mini h3{font-size:21px;margin-bottom:6px}
+.mini p{font-size:16px;color:var(--soluk)}
+.alt-dug{margin-top:36px}
+
+/* adımlar */
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.16)}
+.adim{padding:30px 24px 34px;border-left:1px solid rgba(255,255,255,.16)}
+.adim:first-child{border-left:0}
+.adim b{display:block;font:700 50px/1 var(--baslik);color:var(--vurgu);margin-bottom:14px}
+.adim h3{margin-bottom:8px}
+.adim p{font-size:17px}
+
+/* liste + yan kutu */
+.iki{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start}
+.tik{list-style:none;margin:28px 0 34px;padding:0}
+.tik li{position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--cizgi)}
+.tik li::before{content:"";position:absolute;left:2px;top:22px;width:14px;height:7px;border:solid var(--mavi);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.yan{background:#fff;border:1px solid var(--cizgi);border-top:5px solid var(--mavi);border-radius:var(--r);padding:28px 24px;display:grid;gap:12px}
+.yan p{margin-bottom:10px}
+
+/* bölge hapları */
+.yakalar{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+.yakalar h3{margin-bottom:14px}
+.haplar{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.haplar a{display:block;padding:5px 22px;background:#fff;border:1px solid var(--cizgi);border-radius:999px;font-size:17px;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px var(--cizgi);transition:border-color .2s,color .2s}
+.haplar a:hover{border-color:var(--mavi);color:var(--mavi)}
+
+/* çağrı bandı */
+.cagri{background:var(--mavi);color:#fff;padding:52px 0}
+.cagri .kap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.cagri h2{color:#fff;font-size:clamp(30px,3.8vw,46px)}
+.cagri p{color:#dbe5f8;margin-top:6px}
+.cagri .dug{display:flex;gap:12px;flex-wrap:wrap}
+
+/* alt bilgi */
+.alt-bilgi{background:var(--siyah);color:#aab3c4;padding:64px 0 0;font-size:16px}
+.alt-izgara{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:40px}
+.alt-bilgi h4{font:700 19px/1 var(--baslik);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 18px}
+.alt-bilgi ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alt-bilgi a{color:#e4e8f0}.alt-bilgi a:hover{color:var(--vurgu)}
+.alt-logo{display:inline-flex;background:#fff;border-radius:var(--r);padding:12px 18px;margin-bottom:18px}
+.alt-bilgi strong{color:#fff;display:block;margin-bottom:6px}
+.sosyal{display:flex;gap:10px;margin-top:16px}
+.sosyal a{border:1px solid #3a404c;border-radius:var(--r);padding:4px 12px}
+.w4{margin-top:56px;border-top:1px solid #23272f;padding:20px 0 26px;text-align:center}
+.w4-bag{display:inline-flex;gap:8px;align-items:center;padding:8px 18px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.05);font:600 14px/1 var(--baslik);letter-spacing:.12em;text-transform:uppercase;transition:transform .2s}
+.w4-bag:has(.w4-ad:hover){transform:translateY(-2px)}
+.w4-etiket{color:#8c95a6}
+.alt-bilgi .w4-ad{color:#fff}
+.w4-d{color:#4D90FF;text-shadow:0 0 10px rgba(77,144,255,.6)}
+
+/* sabit düğmeler */
+.sabit{position:fixed;left:16px;bottom:16px;z-index:60;display:grid;gap:12px}
+.sabit a,.yukari{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 8px 20px rgba(17,28,46,.3)}
+.sabit svg,.yukari svg{width:26px;height:26px}
+.sabit .wa{background:#4caf5a}.sabit .tel{background:var(--mavi)}
+.yukari{position:fixed;right:16px;bottom:16px;z-index:60;border-radius:var(--r);background:var(--lacivert);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.yukari.gor{opacity:1;pointer-events:auto}
+
+@media (max-width:1020px){
+  .ac{display:block}
+  .menu{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:3px solid var(--mavi);display:none;max-height:calc(100vh - 75px);overflow:auto}
+  .menu.acik{display:flex}
+  .menu>li>a,.menu>li>button{padding:15px 0;width:100%;justify-content:space-between}
+  .alt{position:static;box-shadow:none;border:0;border-left:3px solid var(--mavi);min-width:0}
+  .menu li:hover>.alt{display:none}.menu li.acik>.alt{display:block}
+  .menu .btn{margin-top:10px;justify-content:center}
+  .izgara-4,.adimlar{grid-template-columns:repeat(2,1fr)}
+  .adim:nth-child(3){border-left:0}.adim:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+  .alt-izgara{grid-template-columns:1fr 1fr}
+  .serit ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .bolum{padding:60px 0}
+  .hero-gorsel{position:relative;width:100%;height:220px;clip-path:polygon(0 0,100% 0,100% 100%,0 86%);order:-1}
+  .hero{display:flex;flex-direction:column}
+  .hero .kap{min-height:0;padding-block:36px 44px}
+  .tanitim,.iki,.yakalar,.izgara-3{grid-template-columns:1fr;gap:32px}
+  .izgara-3{gap:20px}
+  .izgara-4,.adimlar,.alt-izgara{grid-template-columns:1fr}
+  .adim{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.adim:first-child{border-top:0}
+  .serit li{font-size:15px;padding:10px 0}
+  .cagri .dug,.cagri .btn{width:100%}
+  .w4{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/><path d="M9 9.5c0 3 2.5 5.500 5.500 5.500l1-1.500-2-1-.8.8c-.9-.4-1.600-1.100-2-2l.8-.8-1-2L9 9.500z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-sag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-yukari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-tik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+</svg>
+
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="/">Bodrum <span>Hurda</span></a>
+    <button class="ac" aria-label="Menüyü aç" aria-expanded="false"><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a class="aktif" href="#">Ana Sayfa</a></li>
+      <li><button type="button" aria-expanded="false">Hizmetler</button>
+        <ul class="alt"><li><a href="#">[Hizmet 1]</a></li><li><a href="#">[Hizmet 2]</a></li><li><a href="#">[Hizmet 3]</a></li></ul></li>
+      <li><a href="#fiyat">[Menü 3]</a></li>
+      <li><button type="button" aria-expanded="false">Hizmet Bölgeleri</button>
+        <ul class="alt"><li><a href="#">[Bölge 1]</a></li><li><a href="#">[Bölge 2]</a></li></ul></li>
+      <li><button type="button" aria-expanded="false">Kurumsal</button>
+        <ul class="alt"><li><a href="#">Hakkımızda</a></li><li><a href="#">Sık Sorulan Sorular</a></li></ul></li>
+      <li><a href="#">İletişim</a></li>
+      <li><a class="btn btn-mavi" href="#">[Düğme]</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-roledescription="carousel">
+  <div class="hero-gorsel"><img src="images/hurdaci-sitesi-hero.webp" alt="Hurda metal talaşı" width="1600" height="705" fetchpriority="high"></div>
+  <div class="kap">
+    <div class="hero-ic">
+      <div class="slayt aktif">
+        <div class="etiket">[Üst etiket 1]</div>
+        <h1>[Ana başlık — slayt 1]</h1>
+        <p>[Slayt 1 açıklama metni buraya gelecek.]</p>
+      </div>
+      <div class="slayt">
+        <div class="etiket">[Üst etiket 2]</div>
+        <div class="h1">[Başlık — slayt 2]</div>
+        <p>[Slayt 2 açıklama metni buraya gelecek.]</p>
+      </div>
+      <div class="slayt">
+        <div class="etiket">[Üst etiket 3]</div>
+        <div class="h1">[Başlık — slayt 3]</div>
+        <p>[Slayt 3 açıklama metni buraya gelecek.]</p>
+      </div>
+      <div class="hero-dug">
+        <a class="btn btn-mavi" href="tel:+905542037911"><svg><use href="#i-tel"/></svg>0554 203 79 11</a>
+        <a class="btn btn-cizgi-acik" href="https://wa.me/905542037911"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+      <div class="hero-nav">
+        <button class="ok" data-yon="-1" aria-label="Önceki"><svg><use href="#i-sol"/></svg></button>
+        <button class="nokta aktif" aria-label="Slayt 1"></button><button class="nokta" aria-label="Slayt 2"></button><button class="nokta" aria-label="Slayt 3"></button>
+        <button class="ok" data-yon="1" aria-label="Sonraki"><svg><use href="#i-sag"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="serit"><div class="kap"><ul>
+  <li><svg><use href="#i-tik"/></svg>[Öne çıkan 1]</li>
+  <li><svg><use href="#i-tik"/></svg>[Öne çıkan 2]</li>
+  <li><svg><use href="#i-tik"/></svg>[Öne çıkan 3]</li>
+  <li><svg><use href="#i-tik"/></svg>[Öne çıkan 4]</li>
+</ul></div></div>
+
+<section class="bolum">
+  <div class="kap tanitim">
+    <div>
+      <div class="etiket">[Etiket]</div>
+      <h2>[Tanıtım başlığı]</h2>
+      <p class="giris">[Giriş paragrafı — firma kim, ne yapar.]</p>
+      <p>[İkinci paragraf.]</p>
+      <div class="dug">
+        <a class="btn btn-mavi" href="tel:+905542037911"><svg><use href="#i-tel"/></svg>0554 203 79 11</a>
+        <a class="btn btn-cizgi" href="#">Hakkımızda <svg><use href="#i-ok"/></svg></a>
+      </div>
+    </div>
+    <figure><div class="kutu-gorsel genis"><img src="images/hurda-ayristirma.jpg" alt="Hurda ayrıştırma" width="1024" height="521" loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section class="bolum gri">
+  <div class="kap">
+    <div class="bas"><div><div class="etiket">Hizmetler</div><h2>[Hizmetler başlığı]</h2></div><p>[Kısa açıklama.]</p></div>
+    <div class="izgara-3">
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/bakir-hurda-alimi.webp" alt="Bakır Hurda" width="1012" height="584" loading="lazy"></div><div class="kart-ic"><h3>Bakır Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/pirinc-hurda.webp" alt="Pirinç Hurda" width="904" height="556" loading="lazy"></div><div class="kart-ic"><h3>Pirinç Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/aluminyum-hurda.webp" alt="Alüminyum Hurda" width="988" height="576" loading="lazy"></div><div class="kart-ic"><h3>Alüminyum Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/demir-hurda-alimi.webp" alt="Demir Hurda" width="800" height="533" loading="lazy"></div><div class="kart-ic"><h3>Demir Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/celik-hurda-alimi.webp" alt="Çelik Hurda" width="802" height="672" loading="lazy"></div><div class="kart-ic"><h3>Çelik Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/hurda-kablo.webp" alt="Hurda Kablo" width="838" height="678" loading="lazy"></div><div class="kart-ic"><h3>Hurda Kablo</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="bolum gri" style="padding-top:0">
+  <div class="kap">
+    <div class="bas"><div><div class="etiket">Hizmetler</div><h2>[Alt grup başlığı]</h2></div><p>[Kısa açıklama.]</p></div>
+    <div class="izgara-4">
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/kursun-hurda.webp" alt="Kurşun Hurda" width="810" height="676" loading="lazy"></div><div class="kart-ic"><h3>Kurşun Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/cinko-hurda.webp" alt="Çinko Hurda" width="826" height="608" loading="lazy"></div><div class="kart-ic"><h3>Çinko Hurda</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/hurda-aku.webp" alt="Hurda Akü" width="826" height="632" loading="lazy"></div><div class="kart-ic"><h3>Hurda Akü</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+      <a class="kart" href="#"><div class="kutu-gorsel"><img src="images/hurda-beyaz-esya-alimi.webp" alt="Hurda Beyaz Eşya" width="828" height="674" loading="lazy"></div><div class="kart-ic"><h3>Hurda Beyaz Eşya</h3><p>[Kısa açıklama.]</p><span class="incele">İncele</span></div></a>
+    </div>
+    <div class="alt-dug"><a class="btn btn-koyu" href="#">Tüm Hizmetler <svg><use href="#i-ok"/></svg></a></div>
+  </div>
+</section>
+
+<section class="bolum koyu">
+  <div class="kap">
+    <div class="bas"><div><div class="etiket">Nasıl Çalışıyoruz</div><h2>[Süreç başlığı]</h2></div><p>[Kısa açıklama.]</p></div>
+    <div class="adimlar">
+      <div class="adim"><b>01</b><h3>[Adım 1]</h3><p>[Açıklama.]</p></div>
+      <div class="adim"><b>02</b><h3>[Adım 2]</h3><p>[Açıklama.]</p></div>
+      <div class="adim"><b>03</b><h3>[Adım 3]</h3><p>[Açıklama.]</p></div>
+      <div class="adim"><b>04</b><h3>[Adım 4]</h3><p>[Açıklama.]</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="fiyat">
+  <div class="kap iki">
+    <div>
+      <div class="etiket">[Etiket]</div>
+      <h2>[Liste bölümü başlığı]</h2>
+      <ul class="tik"><li>[Madde 1]</li><li>[Madde 2]</li><li>[Madde 3]</li><li>[Madde 4]</li><li>[Madde 5]</li></ul>
+      <a class="btn btn-mavi" href="#">[Düğme] <svg><use href="#i-ok"/></svg></a>
+    </div>
+    <aside class="yan">
+      <h3>[Yan kutu başlığı]</h3>
+      <p>[Yan kutu açıklaması.]</p>
+      <a class="btn btn-yesil btn-blok" href="https://wa.me/905542037911"><svg><use href="#i-wa"/></svg>[WhatsApp düğmesi]</a>
+      <a class="btn btn-koyu btn-blok" href="tel:+905542037911"><svg><use href="#i-tel"/></svg>0554 203 79 11</a>
+      <a class="btn btn-cizgi btn-blok" href="#">[Form düğmesi]</a>
+    </aside>
+  </div>
+</section>
+
+<section class="bolum gri">
+  <div class="kap">
+    <div class="bas"><div><div class="etiket">Hizmet Bölgelerimiz</div><h2>[Bölgeler başlığı]</h2></div><p>[Kısa açıklama.]</p></div>
+    <div class="yakalar">
+      <div><h3>[Bölge grubu 1]</h3><ul class="haplar"><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li></ul></div>
+      <div><h3>[Bölge grubu 2]</h3><ul class="haplar"><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li><li><a href="#">[İlçe]</a></li></ul></div>
+    </div>
+    <div class="alt-dug"><a class="btn btn-cizgi" href="#">Tüm Hizmet Bölgeleri <svg><use href="#i-ok"/></svg></a></div>
+  </div>
+</section>
+
+<section class="cagri">
+  <div class="kap">
+    <div><h2>[Çağrı başlığı]</h2><p>[Çağrı alt metni.]</p></div>
+    <div class="dug">
+      <a class="btn btn-beyaz" href="#">[Düğme]</a>
+      <a class="btn btn-beyaz" href="tel:+905542037911"><svg><use href="#i-tel"/></svg>0554 203 79 11</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="alt-bilgi">
+  <div class="kap alt-izgara">
+    <div>
+      <span class="alt-logo logo">Bodrum <span>Hurda</span></span>
+      <strong>Bodrum Hurda</strong>
+      <p>[Adres]</p>
+      <p><a href="tel:+905542037911">0554 203 79 11</a><br><a href="#">[E-posta]</a></p>
+      <p><a href="#">Haritada aç / yol tarifi →</a></p>
+      <div class="sosyal"><a href="#">Facebook</a><a href="#">Instagram</a></div>
+    </div>
+    <div><h4>Hizmetler</h4><ul><li><a href="#">[Hizmet]</a></li><li><a href="#">[Hizmet]</a></li><li><a href="#">[Hizmet]</a></li></ul></div>
+    <div><h4>Hizmet Bölgeleri</h4><ul><li><a href="#">[Bölge]</a></li><li><a href="#">[Bölge]</a></li><li><a href="#">[Bölge]</a></li></ul></div>
+    <div><h4>Kurumsal</h4><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">Sık Sorulan Sorular</a></li><li><a href="#">İletişim</a></li></ul></div>
+    <div><h4>Yasal</h4><ul><li><a href="#">KVKK Aydınlatma Metni</a></li><li><a href="#">Gizlilik Politikası</a></li><li><a href="#">Çerez Politikası</a></li></ul></div>
+  </div>
+  <div class="w4"><div class="w4-bag"><span class="w4-etiket">Web Tasarım:</span> <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener">Web<span class="w4-d">4</span>Medya</a></div></div>
+</footer>
+
+<div class="sabit">
+  <a class="wa" href="https://wa.me/905542037911" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+  <a class="tel" href="tel:+905542037911" aria-label="Telefon"><svg><use href="#i-tel"/></svg></a>
+</div>
+<button class="yukari" aria-label="Yukarı çık"><svg><use href="#i-yukari"/></svg></button>
+
+<script>
+(function(){
+  var ac=document.querySelector('.ac'),menu=document.getElementById('menu');
+  ac.addEventListener('click',function(){var a=menu.classList.toggle('acik');ac.setAttribute('aria-expanded',a)});
+  menu.querySelectorAll('li>button').forEach(function(b){b.addEventListener('click',function(){
+    var li=b.parentNode,a=!li.classList.contains('acik');
+    menu.querySelectorAll('li.acik').forEach(function(x){x.classList.remove('acik');x.firstElementChild.setAttribute('aria-expanded',false)});
+    if(a){li.classList.add('acik');b.setAttribute('aria-expanded',true)}
+  })});
+  var s=[].slice.call(document.querySelectorAll('.slayt')),n=[].slice.call(document.querySelectorAll('.nokta')),i=0,t;
+  function git(k){i=(k+s.length)%s.length;s.forEach(function(e,j){e.classList.toggle('aktif',j===i)});n.forEach(function(e,j){e.classList.toggle('aktif',j===i)})}
+  function kur(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){git(i+1)},6000)}
+  document.querySelectorAll('.ok').forEach(function(o){o.addEventListener('click',function(){git(i+ +o.dataset.yon);kur()})});
+  n.forEach(function(e,j){e.addEventListener('click',function(){git(j);kur()})});kur();
+  var y=document.querySelector('.yukari');
+  addEventListener('scroll',function(){y.classList.toggle('gor',scrollY>600)},{passive:true});
+  y.addEventListener('click',function(){scrollTo({top:0})});
+})();
+</script>
+</body>
+</html>
